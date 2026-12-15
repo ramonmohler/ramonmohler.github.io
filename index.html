@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // apply the stored (or system) theme before the first paint — see src/lib/theme.ts
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111111');
+      })();
+    </script>
+    <title>Ramon Mohler — Portfolio</title>
+    <meta name="description" content="Branding, Motion und Web." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-CqI6QhVb.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bd3kn_-L.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
